@@ -1,0 +1,112 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+   
+    --color-bathom: 0, 109, 119;       
+    --color-bevelgome: 233, 196, 106;  
+    --color-dark: 15, 23, 42;          
+    --color-light: 241, 245, 249;      
+
+    --color-success: 52, 211, 153;    
+    --color-warning: 234, 179, 8;      
+    --color-error: 239, 68, 68;        
+  }
+
+  html {
+    @apply bg-[rgb(var(--color-dark))] text-[rgb(var(--color-light))] scroll-smooth;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[rgb(var(--color-dark)/0.5)];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[rgb(var(--color-bathom)/0.5)] rounded-full hover:bg-[rgb(var(--color-bathom)/0.8)];
+  }
+
+  
+  ::selection {
+    @apply bg-[rgb(var(--color-bevelgome)/0.3)] text-[rgb(var(--color-dark))];
+  }
+}
+
+@layer components {
+ 
+  .card {
+    @apply bg-[rgb(var(--color-dark)/0.7)] backdrop-blur-sm border border-[rgb(var(--color-bathom)/0.3)] rounded-2xl hover:border-[rgb(var(--color-bevelgome)/0.5)] transition-all duration-300;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[rgb(var(--color-bathom))] to-[rgb(var(--color-bevelgome))] bg-clip-text text-transparent;
+  }
+
+ 
+  .btn-gradient {
+    @apply bg-gradient-to-r from-[rgb(var(--color-bathom))] to-[rgb(var(--color-bathom)/0.8)] hover:from-[rgb(var(--color-bathom)/0.9)] hover:to-[rgb(var(--color-bevelgome))] text-white transition-all duration-200 shadow-lg hover:shadow-teal-500/20;
+  }
+
+ 
+  .badge-active {
+    @apply text-[rgb(var(--color-success))] bg-[rgb(var(--color-success)/0.1)] border border-[rgb(var(--color-success)/0.3)];
+  }
+  .badge-warning {
+    @apply text-[rgb(var(--color-bevelgome))] bg-[rgb(var(--color-bevelgome)/0.1)] border border-[rgb(var(--color-bevelgome)/0.3)];
+  }
+  .badge-error {
+    @apply text-[rgb(var(--color-error))] bg-[rgb(var(--color-error)/0.1)] border border-[rgb(var(--color-error)/0.3)];
+  }
+
+  .input-field {
+    @apply w-full bg-[rgb(var(--color-dark)/0.8)] border border-[rgb(var(--color-bathom)/0.3)] text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-[rgb(var(--color-bevelgome))] focus:border-[rgb(var(--color-bevelgome))] placeholder-[rgb(var(--color-light)/0.5)];
+  }
+}
+
+@layer utilities {
+
+  .text-bathom {
+    @apply text-[rgb(var(--color-bathom))];
+  }
+  .text-bevelgome {
+    @apply text-[rgb(var(--color-bevelgome))];
+  }
+
+  .bg-bathom {
+    @apply bg-[rgb(var(--color-bathom))];
+  }
+  .bg-bevelgome {
+    @apply bg-[rgb(var(--color-bevelgome))];
+  }
+
+ 
+  .border-bathom {
+    @apply border-[rgb(var(--color-bathom))];
+  }
+  .border-bevelgome {
+    @apply border-[rgb(var(--color-bevelgome))];
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+ 
+  .backdrop-glass {
+    @apply bg-[rgb(var(--color-dark)/0.7)] backdrop-blur-md border border-[rgb(var(--color-bathom)/0.2)];
+  }
+}
+
